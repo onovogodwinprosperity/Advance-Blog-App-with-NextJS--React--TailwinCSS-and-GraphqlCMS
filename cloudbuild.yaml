@@ -1,0 +1,25 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ['build', '--build-arg', 'NEXT_PUBLIC_GRAPHCMS_ENDPOINT=$_NEXT_PUBLIC_GRAPHCMS_ENDPOINT', '-t', '$_IMAGE', '.']
+  - name: gcr.io/cloud-builders/docker
+    args: ['push', '$_IMAGE']
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - $_SERVICE
+      - --image=$_IMAGE
+      - --region=$_REGION
+      - --platform=managed
+      - --allow-unauthenticated
+      - --port=8080
+      - --set-env-vars=GRAPHCMS_ENDPOINT=$_NEXT_PUBLIC_GRAPHCMS_ENDPOINT,NEXT_PUBLIC_GRAPHCMS_ENDPOINT=$_NEXT_PUBLIC_GRAPHCMS_ENDPOINT
+      - --set-secrets=GRAPHCMS_TOKEN=graphcms-token:latest
+substitutions:
+  _REGION: us-central1
+  _SERVICE: graphcms-blog
+  _IMAGE: us-central1-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/graphcms-blog
+  _NEXT_PUBLIC_GRAPHCMS_ENDPOINT: ''
+options:
+  logging: GCS_ONLY
