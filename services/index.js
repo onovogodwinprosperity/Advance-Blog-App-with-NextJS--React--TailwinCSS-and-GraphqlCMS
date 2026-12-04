@@ -76,12 +76,20 @@ export const getFeaturedPosts = async () => {
 };
 
 export const submitComment = async (obj) => {
-  const result = await fetch('/api/comments', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(obj),
-  });
-  return result.json().catch(() => ({}));
+  try {
+    const result = await fetch('/api/comments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(obj),
+    });
+    const data = await result.json().catch(() => ({}));
+    if (!result.ok) {
+      return { error: data.error || 'Could not submit comment. Please try again.' };
+    }
+    return data;
+  } catch {
+    return { error: 'Network error. Please check your connection and try again.' };
+  }
 };
 
 export const getComments = async (slug) => {
