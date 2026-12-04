@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import Image from 'next/image';
-import { formatDate } from '../util';
+import Link from 'next/link';
+import { formatDate, postGradient } from '../util';
 
 const PostDetail = ({ post }) => {
   const getContentFragment = (index, text, obj, type) => {
@@ -12,15 +13,15 @@ const PostDetail = ({ post }) => {
     }
     switch (type) {
       case 'heading-three':
-        return <h3 key={index} className="text-xl font-semibold mb-4">{modifiedText.map((item, i) => <Fragment key={i}>{item}</Fragment>)}</h3>;
+        return <h3 key={index} className="mb-4 mt-8 text-xl font-bold text-slate-900">{modifiedText.map((item, i) => <Fragment key={i}>{item}</Fragment>)}</h3>;
       case 'paragraph':
-        return <p key={index} className="mb-8">{modifiedText.map((item, i) => <Fragment key={i}>{item}</Fragment>)}</p>;
+        return <p key={index} className="mb-6">{modifiedText.map((item, i) => <Fragment key={i}>{item}</Fragment>)}</p>;
       case 'heading-four':
-        return <h4 key={index} className="text-base font-semibold mb-4">{modifiedText.map((item, i) => <Fragment key={i}>{item}</Fragment>)}</h4>;
+        return <h4 key={index} className="mb-4 mt-6 text-base font-bold text-slate-900">{modifiedText.map((item, i) => <Fragment key={i}>{item}</Fragment>)}</h4>;
       case 'heading-two':
-        return <h2 key={index} className="text-2xl font-semibold mb-4">{modifiedText.map((item, i) => <Fragment key={i}>{item}</Fragment>)}</h2>;
+        return <h2 key={index} className="mb-4 mt-10 text-2xl font-extrabold text-slate-900">{modifiedText.map((item, i) => <Fragment key={i}>{item}</Fragment>)}</h2>;
       case 'image':
-        return obj?.src ? <Image key={index} alt={obj.title || ''} height={obj.height || 400} width={obj.width || 800} src={obj.src} /> : null;
+        return obj?.src ? <Image key={index} alt={obj.title || ''} height={obj.height || 400} width={obj.width || 800} src={obj.src} className="my-6 rounded-2xl" /> : null;
       default:
         return modifiedText;
     }
@@ -28,32 +29,48 @@ const PostDetail = ({ post }) => {
 
   const children = post.content?.raw?.children || [];
   return (
-    <div className="bg-white shadow-lg rounded-lg lg:p-8 pb-12 mb-8">
-      {post.featuredImage?.url && (
-        <div className="relative overflow-hidden shadow-md mb-6">
-          <Image src={post.featuredImage.url} alt={post.title} width={1200} height={600} className="object-top h-full w-full object-cover shadow-lg rounded-t-lg lg:rounded-lg" />
+    <article className="panel card-3d mb-8 overflow-hidden">
+      {post.featuredImage?.url ? (
+        <div className="relative aspect-[16/9] overflow-hidden">
+          <Image src={post.featuredImage.url} alt={post.title} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 66vw" priority />
+        </div>
+      ) : (
+        <div className="post-media flex aspect-[16/9] items-end p-6 sm:p-8" style={{ backgroundImage: postGradient(post.slug) }}>
+          <span className="card-depth relative z-10 rounded-full bg-white/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-white ring-1 ring-white/40 backdrop-blur">
+            {post.categories?.[0]?.name || 'Article'}
+          </span>
         </div>
       )}
-      <div className="px-4 lg:px-0">
-        <div className="flex items-center mb-8 w-full">
-          {post.author && (
-            <div className="hidden md:flex items-center justify-center lg:mb-0 lg:w-auto mr-8">
-              {post.author.photo?.url && <Image alt={post.author.name} height={30} width={30} className="align-middle rounded-full" src={post.author.photo.url} />}
-              <p className="inline align-middle text-gray-700 ml-2 font-medium text-lg">{post.author.name}</p>
-            </div>
-          )}
-          <div className="font-medium text-gray-700">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 inline mr-2 text-pink-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-            <span className="align-middle">{formatDate(post.createdAt)}</span>
+      <div className="p-6 sm:p-10">
+        {(post.categories || []).length > 0 && (
+          <div className="mb-5 flex flex-wrap gap-2">
+            {post.categories.map((category) => (
+              <Link key={category.slug} href={`/category/${category.slug}`} className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-100 transition hover:bg-blue-600 hover:text-white">
+                {category.name}
+              </Link>
+            ))}
           </div>
+        )}
+        <h1 className="mb-5 text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl">{post.title}</h1>
+        <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-slate-100 pb-6 text-sm font-medium text-slate-500">
+          {post.author && (
+            <span className="flex items-center gap-2">
+              {post.author.photo?.url
+                ? <Image alt={post.author.name} height={34} width={34} className="rounded-full" src={post.author.photo.url} />
+                : <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-blue-600 to-pink-500 text-sm font-bold text-white">{post.author.name?.charAt(0) || 'A'}</span>}
+              {post.author.name}
+            </span>
+          )}
+          <span>{formatDate(post.createdAt)}</span>
         </div>
-        <h1 className="mb-8 text-3xl font-semibold">{post.title}</h1>
-        {children.map((typeObj, index) => {
-          const childFragments = (typeObj.children || []).map((item, itemIndex) => getContentFragment(itemIndex, item.text, item));
-          return getContentFragment(index, childFragments, typeObj, typeObj.type);
-        })}
+        <div className="article-body text-lg">
+          {children.map((typeObj, index) => {
+            const childFragments = (typeObj.children || []).map((item, itemIndex) => getContentFragment(itemIndex, item.text, item));
+            return getContentFragment(index, childFragments, typeObj, typeObj.type);
+          })}
+        </div>
       </div>
-    </div>
+    </article>
   );
 };
 

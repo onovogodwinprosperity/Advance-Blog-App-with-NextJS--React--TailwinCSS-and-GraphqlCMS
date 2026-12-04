@@ -8,21 +8,25 @@ const getSavedSnapshot = () => JSON.stringify({
 });
 const getServerSnapshot = () => JSON.stringify({ name: '', email: '' });
 
+const inputClass = 'w-full rounded-2xl bg-slate-100 px-4 py-3 text-slate-800 placeholder:text-slate-400 outline-none ring-pink-500 transition focus:bg-white focus:ring-2';
+
 const CommentsForm = ({ slug }) => {
-  const [error, setError] = useState(false);
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const saved = JSON.parse(useSyncExternalStore(subscribe, getSavedSnapshot, getServerSnapshot));
 
   const handlePostSubmission = async (event) => {
     event.preventDefault();
-    setError(false);
+    setError('');
+    setShowSuccessMessage(false);
     const form = event.currentTarget;
     const name = form.elements.name.value.trim();
     const email = form.elements.email.value.trim();
     const comment = form.elements.comment.value.trim();
     const storeData = form.elements.storeData.checked;
     if (!name || !email || !comment) {
-      setError(true);
+      setError('All fields are mandatory.');
       return;
     }
     if (storeData) {
@@ -32,7 +36,9 @@ const CommentsForm = ({ slug }) => {
       window.localStorage.removeItem('name');
       window.localStorage.removeItem('email');
     }
+    setSubmitting(true);
     const res = await submitComment({ name, email, comment, slug });
+    setSubmitting(false);
     if (res.createComment) {
       form.elements.comment.value = '';
       if (!storeData) {
@@ -40,32 +46,40 @@ const CommentsForm = ({ slug }) => {
         form.elements.email.value = '';
       }
       setShowSuccessMessage(true);
-      setTimeout(() => setShowSuccessMessage(false), 3000);
+      window.dispatchEvent(new CustomEvent('comment-posted', { detail: { slug } }));
+      setTimeout(() => setShowSuccessMessage(false), 5000);
     } else {
-      setError(true);
+      setError(res.error || 'Could not submit comment. Please try again.');
     }
   };
 
   return (
-    <form onSubmit={handlePostSubmission} className="bg-white shadow-lg rounded-lg p-8 pb-12 mb-8">
-      <h3 className="text-xl mb-8 font-semibold border-b pb-4">Leave a Reply</h3>
-      <div className="grid grid-cols-1 gap-4 mb-4">
-        <textarea className="p-4 outline-none w-full rounded-lg h-40 focus:ring-2 focus:ring-gray-200 bg-gray-100 text-gray-700" name="comment" placeholder="Comment" />
+    <form onSubmit={handlePostSubmission} className="panel card-3d mb-8 p-6 pb-10 sm:p-8">
+      <h3 className="mb-6 border-b border-slate-200 pb-4 text-xl font-bold text-slate-900">Leave a Reply</h3>
+      <div className="mb-4">
+        <label htmlFor="comment" className="sr-only">Comment</label>
+        <textarea id="comment" className={`${inputClass} h-40`} name="comment" placeholder="Comment" />
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-        <input type="text" defaultValue={saved.name} className="py-2 px-4 outline-none w-full rounded-lg focus:ring-2 focus:ring-gray-200 bg-gray-100 text-gray-700" placeholder="Name" name="name" />
-        <input type="email" defaultValue={saved.email} className="py-2 px-4 outline-none w-full rounded-lg focus:ring-2 focus:ring-gray-200 bg-gray-100 text-gray-700" placeholder="Email" name="email" />
-      </div>
-      <div className="grid grid-cols-1 gap-4 mb-4">
+      <div className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div>
-          <input defaultChecked={Boolean(saved.name || saved.email)} type="checkbox" id="storeData" name="storeData" value="true" />
-          <label className="text-gray-500 cursor-pointer" htmlFor="storeData"> Save my name, email in this browser for the next time I comment.</label>
+          <label htmlFor="name" className="sr-only">Name</label>
+          <input id="name" type="text" defaultValue={saved.name} className={inputClass} placeholder="Name" name="name" autoComplete="name" />
+        </div>
+        <div>
+          <label htmlFor="email" className="sr-only">Email</label>
+          <input id="email" type="email" defaultValue={saved.email} className={inputClass} placeholder="Email" name="email" autoComplete="email" />
         </div>
       </div>
-      {error && <p className="text-xs text-red-500">All fields are mandatory, and comments must be configured.</p>}
-      <div className="mt-8">
-        <button type="submit" className="transition duration-500 ease hover:bg-indigo-900 inline-block bg-pink-600 text-lg font-medium rounded-full text-white px-8 py-3 cursor-pointer">Post Comment</button>
-        {showSuccessMessage && <span className="text-xl float-right font-semibold mt-3 text-green-500">Comment submitted for review</span>}
+      <div className="mb-4 flex items-start gap-2">
+        <input defaultChecked={Boolean(saved.name || saved.email)} type="checkbox" id="storeData" name="storeData" value="true" className="mt-1 h-4 w-4 accent-pink-600" />
+        <label className="cursor-pointer text-slate-500" htmlFor="storeData">Save my name and email in this browser for the next time I comment.</label>
+      </div>
+      {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-600">{error}</p>}
+      <div className="mt-6 flex flex-wrap items-center gap-4">
+        <button type="submit" disabled={submitting} className="card-depth inline-block rounded-full bg-gradient-to-r from-pink-600 to-rose-500 px-8 py-3 text-lg font-semibold text-white shadow-lg shadow-pink-600/30 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60">
+          {submitting ? 'Posting…' : 'Post Comment'}
+        </button>
+        {showSuccessMessage && <span role="status" className="text-lg font-semibold text-green-600">Comment posted.</span>}
       </div>
     </form>
   );

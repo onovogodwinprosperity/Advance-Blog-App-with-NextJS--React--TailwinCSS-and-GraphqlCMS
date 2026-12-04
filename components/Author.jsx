@@ -3,14 +3,14 @@ import Image from 'next/image';
 const Author = ({ author }) => {
   if (!author) return null;
   return (
-    <div className="text-center mt-20 mb-8 p-12 relative rounded-lg bg-black/20">
-      {author.photo?.url && (
-        <div className="absolute left-0 right-0 -top-14 flex justify-center">
-          <Image alt={author.name} height={100} width={100} className="align-middle rounded-full" src={author.photo.url} />
-        </div>
-      )}
-      <h3 className="text-white mt-4 mb-4 text-xl font-bold">{author.name}</h3>
-      <p className="text-white text-base">{author.bio}</p>
+    <div className="card-3d relative mb-8 mt-16 rounded-[1.75rem] bg-white/15 p-8 pt-16 text-center shadow-xl shadow-blue-950/25 ring-1 ring-white/25 backdrop-blur-xl sm:p-10 sm:pt-16">
+      <div className="absolute left-0 right-0 -top-10 flex justify-center">
+        {author.photo?.url
+          ? <Image alt={author.name} height={84} width={84} className="rounded-full ring-4 ring-white/70" src={author.photo.url} />
+          : <span aria-hidden="true" className="grid h-[84px] w-[84px] place-items-center rounded-full bg-gradient-to-br from-pink-500 to-blue-600 text-3xl font-extrabold text-white ring-4 ring-white/70">{author.name?.charAt(0) || 'A'}</span>}
+      </div>
+      <h3 className="card-depth mb-3 text-xl font-extrabold text-white">{author.name}</h3>
+      <p className="mx-auto max-w-xl leading-relaxed text-blue-100">{author.bio}</p>
     </div>
   );
 };
