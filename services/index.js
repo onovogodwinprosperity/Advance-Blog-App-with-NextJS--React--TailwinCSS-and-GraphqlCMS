@@ -48,7 +48,7 @@ export const getPostDetails = async (slug) => {
 
 export const getSimilarPosts = async (categories, slug) => {
   const data = await graphQLRequest(
-    `query GetSimilarPosts($slug: String!, $categories: [String!]) { posts(where: { slug_not: $slug, AND: { categories_some: { slug_in: $categories } } }, last: 3) { title featuredImage { url } createdAt slug } }`,
+    `query GetSimilarPosts($slug: String!, $categories: [String!]) { posts(where: { slug_not: $slug, AND: { categories_some: { slug_in: $categories } } }, last: 3) { title featuredImage { url } createdAt slug categories { name slug } } }`,
     { slug, categories: categories || [] },
   );
   return data?.posts || [];
@@ -56,7 +56,7 @@ export const getSimilarPosts = async (categories, slug) => {
 
 export const getAdjacentPosts = async (createdAt, slug) => {
   const data = await graphQLRequest(
-    `query GetAdjacentPosts($createdAt: DateTime!, $slug: String!) { next: posts(first: 1, orderBy: createdAt_ASC, where: { slug_not: $slug, AND: { createdAt_gte: $createdAt } }) { title featuredImage { url } createdAt slug } previous: posts(first: 1, orderBy: createdAt_DESC, where: { slug_not: $slug, AND: { createdAt_lte: $createdAt } }) { title featuredImage { url } createdAt slug } }`,
+    `query GetAdjacentPosts($createdAt: DateTime!, $slug: String!) { next: posts(first: 1, orderBy: createdAt_ASC, where: { slug_not: $slug, AND: { createdAt_gte: $createdAt } }) { title featuredImage { url } createdAt slug categories { name slug } } previous: posts(first: 1, orderBy: createdAt_DESC, where: { slug_not: $slug, AND: { createdAt_lte: $createdAt } }) { title featuredImage { url } createdAt slug categories { name slug } } }`,
     { slug, createdAt },
   );
   return { next: data?.next?.[0] || null, previous: data?.previous?.[0] || null };
@@ -71,7 +71,7 @@ export const getCategoryPost = async (slug) => {
 };
 
 export const getFeaturedPosts = async () => {
-  const data = await graphQLRequest(`query GetFeaturedPosts { posts(where: { featuredPost: true }) { author { name photo { url } } featuredImage { url } title slug createdAt } }`);
+  const data = await graphQLRequest(`query GetFeaturedPosts { posts(where: { featuredPost: true }) { author { name photo { url } } featuredImage { url } title slug createdAt categories { name slug } } }`);
   return data?.posts || [];
 };
 
@@ -101,6 +101,6 @@ export const getComments = async (slug) => {
 };
 
 export const getRecentPosts = async () => {
-  const data = await graphQLRequest(`query GetRecentPosts { posts(orderBy: createdAt_ASC, last: 3) { title featuredImage { url } createdAt slug } }`);
+  const data = await graphQLRequest(`query GetRecentPosts { posts(orderBy: createdAt_ASC, last: 3) { title featuredImage { url } createdAt slug categories { name slug } } }`);
   return data?.posts || [];
 };
