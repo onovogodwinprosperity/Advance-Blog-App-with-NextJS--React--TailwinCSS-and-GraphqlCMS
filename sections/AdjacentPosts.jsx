@@ -12,14 +12,14 @@ const AdjacentPosts = ({ createdAt, slug }) => {
   }, [createdAt, slug]);
   if (!dataLoaded || !adjacentPost) return null;
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-8 gap-12 mb-8">
+    <div className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-8">
       {adjacentPost.previous && (
-        <div className={`${adjacentPost.next ? 'col-span-1 lg:col-span-4' : 'col-span-1 lg:col-span-8'} adjacent-post rounded-lg relative h-72`}>
+        <div className={`${adjacentPost.next ? 'col-span-1 lg:col-span-4' : 'col-span-1 lg:col-span-8'} adjacent-post card-3d relative h-72 overflow-hidden rounded-[1.75rem] shadow-xl shadow-blue-950/30`}>
           <AdjacentPostCard post={adjacentPost.previous} position="LEFT" />
         </div>
       )}
       {adjacentPost.next && (
-        <div className={`${adjacentPost.previous ? 'col-span-1 lg:col-span-4' : 'col-span-1 lg:col-span-8'} adjacent-post rounded-lg relative h-72`}>
+        <div className={`${adjacentPost.previous ? 'col-span-1 lg:col-span-4' : 'col-span-1 lg:col-span-8'} adjacent-post card-3d relative h-72 overflow-hidden rounded-[1.75rem] shadow-xl shadow-blue-950/30`}>
           <AdjacentPostCard post={adjacentPost.next} position="RIGHT" />
         </div>
       )}
