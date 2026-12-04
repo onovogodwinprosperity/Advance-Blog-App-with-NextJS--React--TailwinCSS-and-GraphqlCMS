@@ -13,8 +13,11 @@ const FeaturedPosts = () => {
   if (dataLoaded && featuredPosts.length === 0) return null;
   return (
     <section className="mb-10" aria-label="Featured posts">
-      <h2 className="mb-5 text-2xl font-extrabold text-white">Featured</h2>
-      <div className="featured-scroll flex gap-5 overflow-x-auto pb-3">
+      <div className="mb-5 flex items-end justify-between gap-4">
+        <h2 className="text-2xl font-extrabold text-white">Featured</h2>
+        <span className="text-sm font-semibold text-blue-100 sm:hidden">Swipe →</span>
+      </div>
+      <div className="featured-scroll flex gap-4 overflow-x-auto pb-3 sm:gap-5">
         {featuredPosts.map((post) => <FeaturedPostCard key={post.slug} post={post} />)}
       </div>
     </section>
