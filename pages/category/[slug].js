@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { getCategories, getCategoryPost } from '../../services';
 import { PostCard, Categories, Loader } from '../../components';
@@ -8,11 +9,12 @@ const CategoryPost = ({ posts, categoryName }) => {
   const router = useRouter();
   if (router.isFallback) return <Loader />;
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
-      <section className="card-3d mb-10 mt-6 rounded-[2rem] bg-white/10 px-6 py-10 shadow-xl shadow-blue-950/25 ring-1 ring-white/25 backdrop-blur-xl sm:px-10">
+    <div className="mx-auto max-w-7xl px-3 pb-8 sm:px-6">
+      <section className="card-3d mb-10 mt-4 rounded-[2rem] bg-white/10 px-5 py-9 shadow-xl shadow-blue-950/25 ring-1 ring-white/25 backdrop-blur-xl sm:mt-6 sm:px-10">
         <p className="card-depth mb-3 text-xs font-bold uppercase tracking-[0.25em] text-pink-300">Category</p>
-        <h1 className="card-depth text-4xl font-extrabold text-white">{categoryName}</h1>
+        <h1 className="card-depth text-[2rem] font-extrabold leading-tight text-white sm:text-4xl">{categoryName}</h1>
         <p className="mt-3 text-blue-100">{posts.length} {posts.length === 1 ? 'article' : 'articles'}</p>
+        <Link href="/" className="btn-ghost mt-6">← All articles</Link>
       </section>
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="col-span-1 lg:col-span-8">
@@ -25,7 +27,7 @@ const CategoryPost = ({ posts, categoryName }) => {
           )}
         </div>
         <aside className="col-span-1 lg:col-span-4">
-          <div className="relative top-28 lg:sticky">
+          <div className="relative top-32 lg:sticky">
             <Categories />
           </div>
         </aside>
