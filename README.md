@@ -22,8 +22,9 @@ Copy `.env.example` to `.env.local` for local development and fill in your own v
 | Name | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_GRAPHCMS_ENDPOINT` | Public GraphQL endpoint used to read posts, categories, and comments |
-| `GRAPHCMS_TOKEN` | Server-only token used by `/api/comments` to create comments. Never expose it to the browser |
+| `GRAPHCMS_TOKEN` | Server-only token used by `/api/comments` to create and publish comments. In Hygraph it needs Create and Publish permission on the Comment model. Never expose it to the browser |
 | `GRAPHCMS_ENDPOINT` | Optional server-side override of the endpoint; when set it takes precedence for server rendering |
+| `GRAPHCMS_MUTATION_ENDPOINT` | Optional non-CDN Hygraph endpoint for comment mutations; when unset the app derives it from the read endpoint by removing the `.cdn` host segment |
 
 ## Run locally
 
