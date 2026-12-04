@@ -11,6 +11,17 @@ A headless blog built with Next.js and a GraphQL CMS (GraphCMS / Hygraph). It sh
 - Tailwind CSS v4
 - GraphQL content fetched from the CMS endpoint with ISR (60-second revalidation)
 
+## Adding a picture to a post
+
+Every post can carry its own picture:
+
+1. In Hygraph, open **Content → Post** and create or open the post.
+2. Set **Featured Image** to the picture for the story (landscape images around 1200×675 work best).
+3. Turn on **Featured Post** as well if the story should appear in the homepage Featured row.
+4. Publish the post.
+
+The site uses that picture automatically on the post card, the Featured row, the article header, and the related/adjacent thumbnails. If a post has no Featured Image yet, the site shows designed category cover artwork from `public/covers/` (Web Development, Technology, AI, Business, plus a default), so no post ever looks blank. Adding a Featured Image in Hygraph replaces the cover with no code change.
+
 ## How it behaves without CMS credentials
 
 If the CMS environment variables are missing or the CMS is unreachable, the site still builds and serves: the homepage and sidebars show graceful empty states, and content appears automatically once a valid endpoint is configured.
@@ -83,5 +94,6 @@ gcloud run deploy graphcms-blog \
 - `components/` — post cards, header, categories, comments, author, widgets
 - `sections/` — featured posts row and adjacent posts
 - `services/` — GraphQL data access with graceful fallbacks
-- `styles/globals.css` — Tailwind v4 entry and the blue background theme
+- `styles/globals.css` — Tailwind v4 entry, blue theme, and the shared button system
+- `public/covers/` — category cover artwork shown when a post has no Hygraph Featured Image
 - `docs/screenshot.png` — UI design reference screenshot
