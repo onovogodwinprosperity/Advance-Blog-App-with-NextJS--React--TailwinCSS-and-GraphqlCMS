@@ -8,7 +8,7 @@ const PostDetails = ({ post }) => {
   if (router.isFallback) return <Loader />;
   if (!post) return null;
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-8 pt-6 sm:px-6">
+    <div className="mx-auto max-w-7xl px-3 pb-8 pt-4 sm:px-6 sm:pt-6">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="col-span-1 lg:col-span-8">
           <PostDetail post={post} />
@@ -18,7 +18,7 @@ const PostDetails = ({ post }) => {
           <Comments slug={post.slug} />
         </div>
         <aside className="col-span-1 lg:col-span-4">
-          <div className="relative top-28 lg:sticky">
+          <div className="relative top-32 lg:sticky">
             <PostWidget slug={post.slug} categories={(post.categories || []).map((category) => category.slug)} />
             <Categories />
           </div>
