@@ -1,7 +1,8 @@
 import { Fragment } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { formatDate, postGradient } from '../util';
+import { formatDate } from '../util';
+import PostCover from './PostCover';
 
 const PostDetail = ({ post }) => {
   const getContentFragment = (index, text, obj, type) => {
@@ -21,7 +22,7 @@ const PostDetail = ({ post }) => {
       case 'heading-two':
         return <h2 key={index} className="mb-4 mt-10 text-2xl font-extrabold text-slate-900">{modifiedText.map((item, i) => <Fragment key={i}>{item}</Fragment>)}</h2>;
       case 'image':
-        return obj?.src ? <Image key={index} alt={obj.title || ''} height={obj.height || 400} width={obj.width || 800} src={obj.src} className="my-6 rounded-2xl" /> : null;
+        return obj?.src ? <Image key={index} alt={obj.title || ''} height={obj.height || 400} width={obj.width || 800} src={obj.src} className="my-6 h-auto w-full rounded-2xl shadow-lg" /> : null;
       default:
         return modifiedText;
     }
@@ -30,22 +31,18 @@ const PostDetail = ({ post }) => {
   const children = post.content?.raw?.children || [];
   return (
     <article className="panel card-3d mb-8 overflow-hidden">
-      {post.featuredImage?.url ? (
-        <div className="relative aspect-[16/9] overflow-hidden">
-          <Image src={post.featuredImage.url} alt={post.title} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 66vw" priority />
-        </div>
-      ) : (
-        <div className="post-media flex aspect-[16/9] items-end p-6 sm:p-8" style={{ backgroundImage: postGradient(post.slug) }}>
-          <span className="card-depth relative z-10 rounded-full bg-white/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-white ring-1 ring-white/40 backdrop-blur">
-            {post.categories?.[0]?.name || 'Article'}
-          </span>
-        </div>
-      )}
-      <div className="p-6 sm:p-10">
+      <div className="relative aspect-[16/9] overflow-hidden">
+        <PostCover post={post} sizes="(max-width: 1024px) 100vw, 66vw" priority />
+        <span className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-blue-950/55 to-transparent" aria-hidden="true" />
+        <span className="absolute bottom-4 left-5 rounded-full bg-white/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-white ring-1 ring-white/40 backdrop-blur sm:left-8">
+          {post.categories?.[0]?.name || 'Article'}
+        </span>
+      </div>
+      <div className="p-5 sm:p-10">
         {(post.categories || []).length > 0 && (
           <div className="mb-5 flex flex-wrap gap-2">
             {post.categories.map((category) => (
-              <Link key={category.slug} href={`/category/${category.slug}`} className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-100 transition hover:bg-blue-600 hover:text-white">
+              <Link key={category.slug} href={`/category/${category.slug}`} className="btn-chip bg-blue-50 text-blue-700 ring-1 ring-blue-100 hover:bg-blue-600 hover:text-white">
                 {category.name}
               </Link>
             ))}

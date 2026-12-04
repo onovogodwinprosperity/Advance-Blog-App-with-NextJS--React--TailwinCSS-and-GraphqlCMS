@@ -26,10 +26,10 @@ const Comments = ({ slug }) => {
   }, [slug]);
   if (comments.length === 0) return null;
   return (
-    <div className="panel card-3d mb-8 p-6 sm:p-8">
-      <h3 className="mb-6 border-b border-slate-200 pb-4 text-xl font-bold text-slate-900">{comments.length} Comments</h3>
+    <div className="panel card-3d mb-8 p-5 sm:p-8">
+      <h3 className="mb-6 border-b border-slate-200 pb-4 text-xl font-bold text-slate-900">{comments.length} {comments.length === 1 ? 'Comment' : 'Comments'}</h3>
       {comments.map((comment, index) => (
-        <div key={`${comment.name}-${comment.createdAt}-${index}`} className="mb-5 flex gap-4 border-b border-slate-100 pb-5 last:mb-0 last:border-b-0 last:pb-0">
+        <div key={`${comment.name}-${comment.createdAt}-${index}`} className="mb-4 flex gap-4 rounded-2xl bg-slate-50 p-4 last:mb-0">
           <span aria-hidden="true" className="grid h-11 w-11 flex-none place-items-center rounded-full bg-gradient-to-br from-blue-600 to-pink-500 font-bold text-white">
             {comment.name?.charAt(0)?.toUpperCase() || '?'}
           </span>
