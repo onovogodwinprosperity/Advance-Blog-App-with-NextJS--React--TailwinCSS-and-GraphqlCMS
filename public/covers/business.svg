@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Business cover artwork">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a2a7a"/><stop offset=".55" stop-color="#1d4ed8"/><stop offset="1" stop-color="#9d174d"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="bar2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9a8d4"/><stop offset="1" stop-color="#db2777"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".07"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <g>
+    <rect x="240" y="400" width="110" height="150" rx="14" fill="url(#bar)"/>
+    <rect x="390" y="340" width="110" height="210" rx="14" fill="url(#bar)"/>
+    <rect x="540" y="270" width="110" height="280" rx="14" fill="url(#bar2)"/>
+    <rect x="690" y="190" width="110" height="360" rx="14" fill="url(#bar2)"/>
+    <path d="M240 400 l28 -24 h110 l-28 24Z" fill="#bae6fd"/>
+    <path d="M390 340 l28 -24 h110 l-28 24Z" fill="#bae6fd"/>
+    <path d="M540 270 l28 -24 h110 l-28 24Z" fill="#fbcfe8"/>
+    <path d="M690 190 l28 -24 h110 l-28 24Z" fill="#fbcfe8"/>
+  </g>
+  <path d="M230 390 C420 330 560 260 820 140" fill="none" stroke="#facc15" stroke-width="12" stroke-linecap="round"/>
+  <path d="M770 128 L828 132 L812 188Z" fill="#facc15"/>
+  <g>
+    <circle cx="950" cy="430" r="72" fill="#facc15"/>
+    <circle cx="950" cy="430" r="54" fill="#fde68a"/>
+    <text x="950" y="452" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="58" font-weight="800" fill="#92400e">$</text>
+    <circle cx="1030" cy="340" r="38" fill="#facc15" opacity=".9"/>
+    <circle cx="880" cy="330" r="24" fill="#fde68a"/>
+  </g>
+  <rect x="200" y="550" width="640" height="10" rx="5" fill="#ffffff" opacity=".5"/>
+  <text x="64" y="620" font-family="Montserrat, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="6" fill="#ffffff" opacity=".88">BUSINESS</text>
+</svg>

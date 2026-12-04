@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Technology cover artwork">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#082f6b"/><stop offset=".5" stop-color="#0369a1"/><stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <radialGradient id="chip" cx=".35" cy=".3" r=".9">
+      <stop offset="0" stop-color="#e0f2fe"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#075985"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0v44" fill="none" stroke="#ffffff" stroke-opacity=".07"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <g stroke="#7dd3fc" stroke-width="5" fill="none" opacity=".75" stroke-linecap="round">
+    <path d="M120 520 H420 V400 H560"/><path d="M120 180 H360 V300 H520"/>
+    <path d="M1080 520 H800 V410 H660"/><path d="M1080 160 H820 V290 H680"/>
+    <path d="M600 80 V220"/><path d="M600 560 V450"/>
+  </g>
+  <g fill="#bae6fd">
+    <circle cx="120" cy="520" r="13"/><circle cx="120" cy="180" r="13"/><circle cx="1080" cy="520" r="13"/>
+    <circle cx="1080" cy="160" r="13"/><circle cx="600" cy="80" r="13"/><circle cx="600" cy="560" r="13"/>
+  </g>
+  <g transform="translate(600 340)">
+    <rect x="-150" y="-150" width="300" height="300" rx="42" fill="#04163f" opacity=".35" transform="translate(14 18)"/>
+    <rect x="-150" y="-150" width="300" height="300" rx="42" fill="url(#chip)"/>
+    <rect x="-96" y="-96" width="192" height="192" rx="30" fill="#082f6b" opacity=".55"/>
+    <g stroke="#e0f2fe" stroke-width="10" stroke-linecap="round">
+      <path d="M-90 -190 v40M-30 -190 v40M30 -190 v40M90 -190 v40"/>
+      <path d="M-90 150 v40M-30 150 v40M30 150 v40M90 150 v40"/>
+      <path d="M-190 -90 h40M-190 -30 h40M-190 30 h40M-190 90 h40"/>
+      <path d="M150 -90 h40M150 -30 h40M150 30 h40M150 90 h40"/>
+    </g>
+    <circle r="46" fill="#ffffff"/>
+    <circle r="24" fill="#db2777"/>
+  </g>
+  <g fill="none" stroke="#f9a8d4" stroke-width="9" stroke-linecap="round" opacity=".9">
+    <path d="M920 110 a70 70 0 0 1 70 70"/><path d="M920 70 a115 115 0 0 1 115 115"/><path d="M920 30 a160 160 0 0 1 160 160"/>
+  </g>
+  <circle cx="920" cy="180" r="14" fill="#f9a8d4"/>
+  <text x="64" y="620" font-family="Montserrat, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="6" fill="#ffffff" opacity=".85">TECHNOLOGY</text>
+</svg>

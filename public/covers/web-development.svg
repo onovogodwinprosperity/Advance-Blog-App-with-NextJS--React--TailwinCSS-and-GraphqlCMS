@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Web development cover artwork">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a2a7a"/><stop offset=".55" stop-color="#1256d6"/><stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".96"/><stop offset="1" stop-color="#dbeafe" stop-opacity=".92"/>
+    </linearGradient>
+    <radialGradient id="orb" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#f9a8d4"/><stop offset="1" stop-color="#db2777"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <circle cx="1050" cy="90" r="180" fill="#38bdf8" opacity=".25"/>
+  <circle cx="120" cy="600" r="150" fill="#db2777" opacity=".22"/>
+  <g transform="translate(300 120) skewY(-4)">
+    <rect x="18" y="26" width="600" height="400" rx="28" fill="#04163f" opacity=".35"/>
+    <rect width="600" height="400" rx="28" fill="url(#win)"/>
+    <rect width="600" height="64" rx="28" fill="#0b3aa8"/>
+    <circle cx="42" cy="32" r="10" fill="#f472b6"/><circle cx="78" cy="32" r="10" fill="#facc15"/><circle cx="114" cy="32" r="10" fill="#4ade80"/>
+    <rect x="160" y="18" width="300" height="28" rx="14" fill="#ffffff" opacity=".35"/>
+    <rect x="48" y="110" width="220" height="26" rx="13" fill="#2563eb"/>
+    <rect x="48" y="156" width="420" height="18" rx="9" fill="#94a3b8"/>
+    <rect x="48" y="188" width="360" height="18" rx="9" fill="#cbd5e1"/>
+    <rect x="48" y="232" width="150" height="44" rx="22" fill="#db2777"/>
+    <rect x="48" y="312" width="150" height="52" rx="16" fill="#dbeafe"/>
+    <rect x="218" y="312" width="150" height="52" rx="16" fill="#fce7f3"/>
+    <rect x="388" y="312" width="150" height="52" rx="16" fill="#ede9fe"/>
+  </g>
+  <text x="120" y="300" font-family="Montserrat, Arial, sans-serif" font-size="150" font-weight="800" fill="#ffffff" opacity=".9">&lt;/&gt;</text>
+  <circle cx="980" cy="470" r="74" fill="url(#orb)"/>
+  <circle cx="1040" cy="410" r="26" fill="#ffffff" opacity=".8"/>
+  <rect x="880" y="180" width="120" height="120" rx="24" fill="#ffffff" opacity=".14" transform="rotate(18 940 240)"/>
+  <text x="64" y="620" font-family="Montserrat, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="6" fill="#ffffff" opacity=".85">WEB DEVELOPMENT</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Blog cover artwork">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a2a7a"/><stop offset=".55" stop-color="#1256d6"/><stop offset="1" stop-color="#db2777"/>
+    </linearGradient>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0v50" fill="none" stroke="#ffffff" stroke-opacity=".07"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <circle cx="1020" cy="110" r="170" fill="#38bdf8" opacity=".22"/>
+  <circle cx="140" cy="580" r="140" fill="#f9a8d4" opacity=".2"/>
+  <g transform="translate(600 330)">
+    <g transform="translate(-170 -40)">
+      <path d="M0 -90 L80 -45 V45 L0 90 L-80 45 V-45Z" fill="#2563eb"/>
+      <path d="M0 -90 L80 -45 L0 0 L-80 -45Z" fill="#7dd3fc"/>
+      <path d="M0 0 L80 -45 V45 L0 90Z" fill="#1d4ed8"/>
+    </g>
+    <g transform="translate(30 60)">
+      <path d="M0 -110 L96 -55 V55 L0 110 L-96 55 V-55Z" fill="#db2777"/>
+      <path d="M0 -110 L96 -55 L0 0 L-96 -55Z" fill="#f9a8d4"/>
+      <path d="M0 0 L96 -55 V55 L0 110Z" fill="#be185d"/>
+    </g>
+    <g transform="translate(210 -110)">
+      <path d="M0 -64 L56 -32 V32 L0 64 L-56 32 V-32Z" fill="#ffffff" opacity=".92"/>
+      <path d="M0 -64 L56 -32 L0 0 L-56 -32Z" fill="#e0f2fe"/>
+      <path d="M0 0 L56 -32 V32 L0 64Z" fill="#cbd5e1"/>
+    </g>
+    <ellipse cx="0" cy="150" rx="300" ry="42" fill="#04163f" opacity=".3"/>
+  </g>
+  <circle cx="330" cy="150" r="26" fill="#ffffff" opacity=".85"/>
+  <circle cx="880" cy="470" r="34" fill="#ffffff" opacity=".7"/>
+  <text x="64" y="620" font-family="Montserrat, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="6" fill="#ffffff" opacity=".88">GRAPH CMS BLOG</text>
+</svg>
