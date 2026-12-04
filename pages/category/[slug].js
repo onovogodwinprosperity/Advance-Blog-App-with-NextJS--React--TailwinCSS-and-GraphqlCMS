@@ -2,26 +2,33 @@ import { useRouter } from 'next/router';
 import { getCategories, getCategoryPost } from '../../services';
 import { PostCard, Categories, Loader } from '../../components';
 
-const CategoryPost = ({ posts }) => {
+const titleCase = (slug = '') => slug.split('-').map((word) => (word ? word[0].toUpperCase() + word.slice(1) : word)).join(' ');
+
+const CategoryPost = ({ posts, categoryName }) => {
   const router = useRouter();
   if (router.isFallback) return <Loader />;
   return (
-    <div className="container mx-auto px-10 mb-8">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
+      <section className="card-3d mb-10 mt-6 rounded-[2rem] bg-white/10 px-6 py-10 shadow-xl shadow-blue-950/25 ring-1 ring-white/25 backdrop-blur-xl sm:px-10">
+        <p className="card-depth mb-3 text-xs font-bold uppercase tracking-[0.25em] text-pink-300">Category</p>
+        <h1 className="card-depth text-4xl font-extrabold text-white">{categoryName}</h1>
+        <p className="mt-3 text-blue-100">{posts.length} {posts.length === 1 ? 'article' : 'articles'}</p>
+      </section>
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="col-span-1 lg:col-span-8">
           {posts.length === 0 ? (
-            <div className="bg-white shadow-lg rounded-lg p-8 pb-12 mb-8 text-center">
-              <p className="text-lg text-gray-700">No posts in this category yet.</p>
+            <div className="panel mb-8 p-8 text-center">
+              <p className="text-lg text-slate-600">No posts in this category yet.</p>
             </div>
           ) : (
             posts.map((post) => <PostCard key={post.node.slug} post={post.node} />)
           )}
         </div>
-        <div className="col-span-1 lg:col-span-4">
-          <div className="relative lg:sticky top-8">
+        <aside className="col-span-1 lg:col-span-4">
+          <div className="relative top-28 lg:sticky">
             <Categories />
           </div>
-        </div>
+        </aside>
       </div>
     </div>
   );
@@ -31,7 +38,8 @@ export default CategoryPost;
 
 export async function getStaticProps({ params }) {
   const posts = (await getCategoryPost(params.slug)) || [];
-  return { props: { posts }, revalidate: 60 };
+  const categoryName = posts[0]?.node?.categories?.find((c) => c.slug === params.slug)?.name || titleCase(params.slug);
+  return { props: { posts, categoryName }, revalidate: 60 };
 }
 
 export async function getStaticPaths() {
